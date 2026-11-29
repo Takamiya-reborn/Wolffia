@@ -1,424 +1,442 @@
 /* 播放控制、滑块与菜单 */
 .playback-rate-indicator {
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 14px;
-    border: 1px solid rgba(215, 221, 214, 0.14);
-    border-radius: 8px;
-    background: rgba(29, 36, 30, 0.98);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    color: var(--text-strong);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, 4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 20;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid rgba(215, 221, 214, 0.14);
+  border-radius: 8px;
+  background: rgba(29, 36, 30, 0.98);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  z-index: 20;
 }
 
 .playback-rate-indicator svg {
-    width: 16px;
-    height: 16px;
-    color: var(--muted);
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
 }
 
 .playback-rate-indicator.is-visible {
-    opacity: 1;
-    transform: translate(-50%, 0);
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .play-toggle .icon-pause {
-    display: none;
+  display: none;
 }
 
 .play-toggle.is-playing .icon-play {
-    display: none;
+  display: none;
 }
 
 .play-toggle.is-playing .icon-pause {
-    display: block;
+  display: block;
 }
 
 /* 倍速为非默认值时，图标高亮为主题色（与循环模式一致） */
 .speed-toggle.is-active {
-    color: var(--accent);
+  color: var(--accent);
 }
 
 .speed-toggle:focus-visible,
 .icon-button:focus-visible,
+.play-toggle:focus-visible,
 .progress:focus-visible,
 .volume:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+  outline: none;
 }
 
 .speed-option {
-    padding: 7px 9px;
-    border: 0;
-    border-radius: 5px;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: 11px;
-    text-align: left;
-    cursor: pointer;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
 }
 
 .speed-option:hover,
 .speed-option.is-selected {
-    background: var(--accent-soft);
-    color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 /* 增益档位滑杆：与音量滑杆并排的第二列，右侧带档位刻度。
    step=3 吸附档位，拖动不自由；上正下负，0 居中（自动挡排挡式） */
 .gain-column {
-    display: flex;
-    align-items: center;
-    padding-left: 9px;
-    border-left: 1px solid rgba(215, 221, 214, 0.12);
+  display: flex;
+  align-items: center;
+  padding-left: 9px;
+  border-left: 1px solid rgba(215, 221, 214, 0.12);
 }
 
 .gain-row {
-    position: relative;
-    display: flex;
-    align-items: stretch;
-    gap: 5px;
-    height: 180px;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  height: 180px;
 }
 
 /* 档位引导线：均分 9 档的水平细线，垫底作标尺。
    上下各内缩 6px（= 半个把手），与把手停靠点严格对齐 */
 .gain-ticks {
-    position: absolute;
-    inset: 6px 0;
-    pointer-events: none;
+  position: absolute;
+  inset: 6px 0;
+  pointer-events: none;
 }
 
 .gain-ticks i {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    transform: translateY(-50%);
-    background: rgba(215, 221, 214, 0.08);
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+  background: rgba(215, 221, 214, 0.08);
 }
 
 .gain-slider {
-    position: relative;
-    width: 18px;
+  position: relative;
+  width: 18px;
 }
 
 .gain-slider .gain {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: block;
-    width: 180px;
-    height: 16px;
-    margin: -8px 0 0 -90px;
-    transform: rotate(-90deg);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 180px;
+  height: 16px;
+  margin: -8px 0 0 -90px;
+  transform: rotate(-90deg);
 }
 
 .gain::-webkit-slider-runnable-track {
-    height: 3px;
-    border-radius: 999px;
-    background: linear-gradient(to right, var(--accent) 0 var(--gain, 50%), rgba(215, 221, 214, 0.13) var(--gain, 50%) 100%);
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 var(--gain, 50%),
+    rgba(215, 221, 214, 0.13) var(--gain, 50%) 100%
+  );
 }
 
 .gain::-webkit-slider-thumb {
-    width: 12px;
-    height: 12px;
-    margin-top: -4.5px;
-    appearance: none;
-    border: 0;
-    border-radius: 50%;
-    background: var(--accent);
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 /* 档位刻度：9 个标签对齐各档位停靠点，当前档高亮。
    与引导线同一内缩，保证文字中心正对手柄位置 */
 .gain-labels {
-    position: relative;
-    width: 32px;
-    margin: 6px 0;
+  position: relative;
+  width: 32px;
+  margin: 6px 0;
 }
 
 .gain-labels span {
-    position: absolute;
-    left: 0;
-    transform: translateY(-50%);
-    font-size: 11px;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-    transition: color 0.15s ease;
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transition: color 0.15s ease;
 }
 
 .gain-labels span.is-active {
-    color: var(--accent);
-    font-weight: 600;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* 倍速弹层：hover 图标时向上展开，不占用控制栏空间，行为与音量弹层一致 */
 .speed-menu {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 
 /* 弥补图标与弹层之间的空隙，避免 hover 移动过程中弹层闪烁消失 */
 .speed-menu::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: -4px;
-    right: -4px;
-    height: 10px;
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -4px;
+  right: -4px;
+  height: 10px;
 }
 
 /* 仅键盘聚焦（Tab）时保持展开 */
 .speed-control:hover .speed-menu,
 .speed-control:has(.speed-toggle:focus-visible) .speed-menu,
 .speed-menu.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .icon-button .icon-muted {
-    display: none;
+  display: none;
 }
 
 .icon-button.is-muted .icon-volume {
-    display: none;
+  display: none;
 }
 
 .icon-button.is-muted .icon-muted {
-    display: block;
+  display: block;
 }
 
 .loop-mode-toggle .icon-loop,
 .loop-mode-toggle .icon-one,
 .loop-mode-toggle .icon-random {
-    display: none;
+  display: none;
 }
 
 .loop-mode-toggle.is-looping .icon-once,
 .loop-mode-toggle.is-one .icon-once,
 .loop-mode-toggle.is-random .icon-once {
-    display: none;
+  display: none;
 }
 
 .loop-mode-toggle.is-looping .icon-loop,
 .loop-mode-toggle.is-one .icon-one,
 .loop-mode-toggle.is-random .icon-random {
-    display: block;
+  display: block;
 }
 
 .loop-mode-toggle.is-looping,
 .loop-mode-toggle.is-one,
 .loop-mode-toggle.is-random {
-    color: var(--accent);
+  color: var(--accent);
 }
 
 /* 音量弹层：hover 图标时向上展开，不占用控制栏空间；
    固定宽度，保证上方的百分比提示框（同宽）容得下 "100%" 不外溢 */
 .volume-popup {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 10px;
-    border: 1px solid rgba(215, 221, 214, 0.14);
-    border-radius: 10px;
-    background: rgba(29, 36, 30, 0.98);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 6;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid rgba(215, 221, 214, 0.14);
+  border-radius: 10px;
+  background: rgba(29, 36, 30, 0.98);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  z-index: 6;
 }
 
 /* 弥补图标与弹层之间的空隙，避免 hover 移动过程中弹层闪烁消失 */
 .volume-popup::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: -4px;
-    right: -4px;
-    height: 8px;
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -4px;
+  right: -4px;
+  height: 8px;
 }
 
 .volume-control:hover .volume-popup,
 /* 仅键盘聚焦（Tab）时保持展开；鼠标拖完滑块留下的焦点不算，否则弹层永不消失 */
 .volume-control:has(.volume:focus-visible) .volume-popup,
 .volume-popup.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* 百分比默认不显示，只在调整音量后短暂出现；
    绝对定位悬浮在弹层上方（Windows 音量提示样式），不撑开弹层布局，
    左右各外扩 1px 边框宽度，使外缘宽度与弹层一致 */
 .volume-popup-value {
-    position: absolute;
-    right: -1px;
-    bottom: calc(100% + 4px);
-    left: -1px;
-    display: none;
-    padding: 3px 8px;
-    border: 1px solid rgba(215, 221, 214, 0.14);
-    border-radius: 6px;
-    background: rgba(29, 36, 30, 0.98);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-    font-size: 11px;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-    text-align: center;
-    color: var(--muted);
+  position: absolute;
+  right: -1px;
+  bottom: calc(100% + 4px);
+  left: -1px;
+  display: none;
+  padding: 3px 8px;
+  border: 1px solid rgba(215, 221, 214, 0.14);
+  border-radius: 6px;
+  background: rgba(29, 36, 30, 0.98);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--muted);
 }
 
 .volume-popup-value.is-visible {
-    display: block;
+  display: block;
 }
 
 .volume-popup-slider {
-    position: relative;
-    width: 18px;
-    height: 180px;
+  position: relative;
+  width: 18px;
+  height: 180px;
 }
 
 /* 横向滑块旋转 -90° 变为竖向：最小值在底部，向上拖动增大。
    用绝对定位把旋转中心钉在容器中心，grid 隐式轨道会被加宽的 input 撑偏 */
 .volume-popup-slider .volume {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: block;
-    width: 180px;
-    height: 16px;
-    margin: -8px 0 0 -90px;
-    transform: rotate(-90deg);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 180px;
+  height: 16px;
+  margin: -8px 0 0 -90px;
+  transform: rotate(-90deg);
 }
 
 .volume::-webkit-slider-runnable-track {
-    height: 3px;
-    border-radius: 999px;
-    background: linear-gradient(to right, var(--accent) 0 var(--volume, 100%), rgba(215, 221, 214, 0.13) var(--volume, 100%) 100%);
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 var(--volume, 100%),
+    rgba(215, 221, 214, 0.13) var(--volume, 100%) 100%
+  );
 }
 
 /* 音量滑条显示圆形把手（与增益滑杆一致）。
    注意不能对 thumb 用 display:none——Chromium 里滑块会被一并移出
    命中测试，滑条从此拖不动；要隐藏只能透明占位 */
 .volume::-webkit-slider-thumb {
-    width: 12px;
-    height: 12px;
-    margin-top: -4.5px;
-    appearance: none;
-    border: 0;
-    border-radius: 50%;
-    background: var(--accent);
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .volume::-moz-range-track {
-    height: 3px;
-    border-radius: 999px;
-    background: rgba(215, 221, 214, 0.13);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(215, 221, 214, 0.13);
 }
 
 .volume::-moz-range-progress {
-    height: 3px;
-    border-radius: 999px;
-    background: var(--accent);
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
 }
 
 .volume::-moz-range-thumb {
-    width: 7px;
-    height: 7px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
 }
 
 .progress {
-    display: block;
-    width: 100%;
-    height: 18px;
-    margin: 0;
-    appearance: none;
-    background: transparent;
-    cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
 }
 
 .progress::-webkit-slider-runnable-track {
-    height: 4px;
-    border-radius: 999px;
-    background: linear-gradient(to right, var(--accent) 0 var(--progress, 0%), rgba(215, 221, 214, 0.13) var(--progress, 0%) 100%);
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 var(--progress, 0%),
+    rgba(215, 221, 214, 0.13) var(--progress, 0%) 100%
+  );
 }
 
 .progress::-webkit-slider-thumb {
-    width: 12px;
-    height: 12px;
-    margin-top: -4px;
-    appearance: none;
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    background: #172017;
-    box-shadow: 0 0 0 4px rgba(169, 201, 160, 0.1);
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  appearance: none;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #172017;
+  box-shadow: 0 0 0 4px rgba(169, 201, 160, 0.1);
 }
 
 .progress::-moz-range-track {
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(215, 221, 214, 0.13);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(215, 221, 214, 0.13);
 }
 
 .progress::-moz-range-progress {
-    height: 4px;
-    border-radius: 999px;
-    background: var(--accent);
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
 }
 
 .progress::-moz-range-thumb {
-    width: 9px;
-    height: 9px;
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    background: #172017;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #172017;
 }
 
 /* 视频全屏按钮：只对视频开放（JS 按 is-video-mode 切 disabled），
    禁用时压暗并关掉命中测试，避免 hover 高亮误导为可点 */
 #fullscreen-toggle:disabled {
-    opacity: 0.32;
-    cursor: default;
-    pointer-events: none;
+  opacity: 0.32;
+  cursor: default;
+  pointer-events: none;
 }
 
 #fullscreen-toggle .icon-minimize {
-    display: none;
+  display: none;
 }
 
 #fullscreen-toggle[aria-pressed="true"] .icon-maximize {
-    display: none;
+  display: none;
 }
 
 #fullscreen-toggle[aria-pressed="true"] .icon-minimize {
-    display: block;
+  display: block;
 }
