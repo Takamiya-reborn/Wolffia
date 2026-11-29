@@ -73,6 +73,10 @@
   cursor: pointer;
 }
 
+.speed-option:focus-visible {
+  outline: none;
+}
+
 .speed-option:hover,
 .speed-option.is-selected {
   background: var(--accent-soft);

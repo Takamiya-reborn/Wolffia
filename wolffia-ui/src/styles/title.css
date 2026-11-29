@@ -1,156 +1,269 @@
 /* 标题跑马灯与播放状态 */
 #player-header {
-	position: relative;
+  position: relative;
+}
+
+/* 标题栏图标按钮 */
+#player-header .header-icon-button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(169, 201, 160, 0.16);
+  border-radius: 9px;
+  background: rgba(169, 201, 160, 0.1);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0.78;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+#player-header .header-icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+#player-header .header-actions {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  transform: translateY(-50%);
+}
+
+#player-header .list-collapse-toggle {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+#lyrics-art-toggle .icon-image-off {
+  display: none;
+}
+
+#lyrics-art-toggle[aria-pressed="true"] .icon-image {
+  display: none;
+}
+
+#lyrics-art-toggle[aria-pressed="true"] .icon-image-off {
+  display: block;
+}
+
+.window-pin-toggle .icon-pin-off {
+  display: none;
+}
+
+.window-pin-toggle.is-pinned .icon-pin {
+  display: none;
+}
+
+.window-pin-toggle.is-pinned .icon-pin-off {
+  display: block;
+}
+
+#player-header .header-icon-button:hover:not(:disabled),
+#lyrics-art-toggle[aria-pressed="true"],
+.window-pin-toggle[aria-pressed="true"] {
+  border-color: rgba(169, 201, 160, 0.55);
+  background: rgba(169, 201, 160, 0.18);
+  color: var(--text-strong);
+  opacity: 1;
+}
+
+/* 列表收起与否用户肉眼可见，只保留悬停反馈 */
+#player-header .list-collapse-toggle[aria-pressed="true"] {
+  background: rgba(169, 201, 160, 0.04);
+  opacity: 0.6;
+}
+
+#player-header .header-icon-button:focus-visible {
+  outline: none;
 }
 
 #current-title {
-	display: flex;
-	justify-content: center;
-	min-width: 0;
-	overflow: hidden;
-	/* 不提供划词复制：歌名过长时选不全，统一走右键"复制作品名" */
-	-webkit-user-select: none;
-	user-select: none;
-	--title-fade: 28px;
-	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--title-fade), #000 calc(100% - var(--title-fade)), transparent 100%);
-	mask-image: linear-gradient(to right, transparent 0, #000 var(--title-fade), #000 calc(100% - var(--title-fade)), transparent 100%);
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  /* 不提供划词复制：歌名过长时选不全，统一走右键"复制作品名" */
+  -webkit-user-select: none;
+  user-select: none;
+  --title-fade: 28px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--title-fade),
+    #000 calc(100% - var(--title-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--title-fade),
+    #000 calc(100% - var(--title-fade)),
+    transparent 100%
+  );
 }
 
 #current-title .title-text {
-	flex: none;
-	white-space: nowrap;
-	background: linear-gradient(180deg, #e9ece6 0%, #b7beb3 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
+  flex: none;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #e9ece6 0%, #b7beb3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 #current-title.is-overflowing {
-	justify-content: flex-start;
-	/* 左对齐时首个字贴着容器左缘，取消左侧渐隐避免被遮罩盖住，仅保留右侧 */
-	-webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--title-fade)), transparent 100%);
-	mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--title-fade)), transparent 100%);
+  justify-content: flex-start;
+  /* 左对齐时首个字贴着容器左缘，取消左侧渐隐避免被遮罩盖住，仅保留右侧 */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - var(--title-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - var(--title-fade)),
+    transparent 100%
+  );
 }
 
 #current-title.is-overflowing .title-text {
-	transition: transform 0.45s ease;
+  transition: transform 0.45s ease;
 }
 
 #current-title.is-overflowing:hover .title-text {
-	animation: title-marquee var(--marquee-duration, 12s) ease-in-out infinite;
+  animation: title-marquee var(--marquee-duration, 12s) ease-in-out infinite;
 }
 
 @keyframes title-marquee {
+  0%,
+  8% {
+    transform: translateX(0);
+  }
 
-	0%,
-	8% {
-		transform: translateX(0);
-	}
+  46%,
+  54% {
+    transform: translateX(calc(var(--marquee-amplitude, 100px) * -1));
+  }
 
-	46%,
-	54% {
-		transform: translateX(calc(var(--marquee-amplitude, 100px) * -1));
-	}
-
-	92%,
-	100% {
-		transform: translateX(0);
-	}
+  92%,
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .eq-icon {
-	display: flex;
-	flex-shrink: 0;
-	align-items: center;
-	gap: 2.5px;
-	height: 15px;
-	opacity: 0;
-	transition: opacity 0.4s ease;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5px;
+  height: 15px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 #player-header.has-song .eq-icon {
-	opacity: 1;
+  opacity: 1;
 }
 
 .eq-icon span {
-	width: 3px;
-	height: 15px;
-	border-radius: 999px;
-	background: var(--accent);
-	transform: scaleY(0.22);
-	opacity: 0.5;
-	transition: transform 0.3s ease, opacity 0.3s ease;
+  width: 3px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleY(0.22);
+  opacity: 0.5;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 #player-header.is-playing .eq-icon span {
-	opacity: 0.95;
-	animation: eq-bounce 0.9s ease-in-out infinite;
+  opacity: 0.95;
+  animation: eq-bounce 0.9s ease-in-out infinite;
 }
 
 #player-header.is-playing .eq-icon span:nth-child(1) {
-	animation-duration: 0.82s;
-	animation-delay: -0.12s;
+  animation-duration: 0.82s;
+  animation-delay: -0.12s;
 }
 
 #player-header.is-playing .eq-icon span:nth-child(2) {
-	animation-duration: 1.05s;
-	animation-delay: -0.45s;
+  animation-duration: 1.05s;
+  animation-delay: -0.45s;
 }
 
 #player-header.is-playing .eq-icon span:nth-child(3) {
-	animation-duration: 0.9s;
-	animation-delay: -0.22s;
+  animation-duration: 0.9s;
+  animation-delay: -0.22s;
 }
 
 @keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
 
-	0%,
-	100% {
-		transform: scaleY(0.25);
-	}
-
-	50% {
-		transform: scaleY(1);
-	}
+  50% {
+    transform: scaleY(1);
+  }
 }
 
 #player-header::after {
-	content: "";
-	position: absolute;
-	left: 10%;
-	right: 10%;
-	bottom: -7px;
-	height: 12px;
-	border-radius: 999px;
-	pointer-events: none;
-	background: linear-gradient(to right, transparent, rgba(169, 201, 160, 0.32) 16%, rgba(169, 201, 160, 0.32) 84%, transparent);
-	filter: blur(10px);
-	opacity: 0;
-	transition: opacity 0.5s ease;
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -7px;
+  height: 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(169, 201, 160, 0.32) 16%,
+    rgba(169, 201, 160, 0.32) 84%,
+    transparent
+  );
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
 #player-header.is-playing::after {
-	opacity: 1;
-	animation: glow-breathe 3.4s ease-in-out infinite;
+  opacity: 1;
+  animation: glow-breathe 3.4s ease-in-out infinite;
 }
 
 @keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
 
-	0%,
-	100% {
-		opacity: 0.35;
-	}
-
-	50% {
-		opacity: 1;
-	}
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-	#current-title.is-overflowing .title-text,
-	#player-header.is-playing .eq-icon span,
-	#player-header.is-playing::after {
-		animation: none;
-	}
+  #current-title.is-overflowing .title-text,
+  #player-header.is-playing .eq-icon span,
+  #player-header.is-playing::after {
+    animation: none;
+  }
 }
